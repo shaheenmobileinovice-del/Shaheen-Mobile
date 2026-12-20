@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071528;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #112B50;
+  --color-navy-700: #1B3B6B;
+  --color-electric-600: #2563EB;
+  --color-electric-700: #1D4ED8;
+  --color-electric-50: #EFF6FF;
+  --color-surface-50: #F4F6F9;
+  --color-surface-100: #EAEFF5;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-urdu: "Noto Nastaliq Urdu", "DM Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  [dir="rtl"] body,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] p,
+  [dir="rtl"] a,
+  [dir="rtl"] button {
+    font-family: var(--font-urdu), var(--font-sans);
+    line-height: 1.8;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal product shelves */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom focus rings */
+:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body.invoice-modal-open * {
+    visibility: hidden;
+  }
+
+  body.invoice-modal-open .invoice-modal-backdrop {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.invoice-modal-open .invoice-print-area,
+  body.invoice-modal-open .invoice-print-area * {
+    visibility: visible;
+  }
+
+  body.invoice-modal-open .invoice-print-area {
+    position: absolute !important;
+    inset: 0 !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}

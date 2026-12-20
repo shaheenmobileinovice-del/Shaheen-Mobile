@@ -1,0 +1,321 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public store configuration and owner profile metadata for Shaheen Mobile Center.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "city": { "type": "string", "maxLength": 80 },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "ownerBio": { "type": "string", "maxLength": 500 },
+        "profileImage": { "type": "string", "maxLength": 1000 },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "maxLength": 360 },
+        "shippingFee": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "defaultCommissionRate": { "type": "number" },
+        "bankDetails": { "type": "string", "maxLength": 600 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "tagline", "phone", "whatsapp", "email", "shippingFee", "freeShippingThreshold", "defaultCommissionRate"]
+    },
+    "BannerSlide": {
+      "title": "BannerSlide",
+      "description": "Homepage promotional cover banner slide.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eyebrow": { "type": "string", "maxLength": 120 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 400 },
+        "primaryLabel": { "type": "string", "maxLength": 60 },
+        "primaryCategory": { "type": "string", "maxLength": 80 },
+        "secondaryLabel": { "type": "string", "maxLength": 60 },
+        "secondaryCategory": { "type": "string", "maxLength": 80 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "isFullGraphic": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "headline", "image", "order"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "group": { "type": "string", "enum": ["phones", "accessories", "parts", "gadgets"] },
+        "description": { "type": "string", "maxLength": 300 },
+        "iconName": { "type": "string", "maxLength": 60 },
+        "image": { "type": "string", "maxLength": 1000 }
+      },
+      "required": ["id", "name", "slug", "group", "iconName"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Retail and wholesale product listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "categoryLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "group": { "type": "string", "enum": ["phones", "accessories", "parts", "gadgets"] },
+        "model": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "compatibleModels": { "type": "array" },
+        "retailPrice": { "type": "number" },
+        "previousPrice": { "type": "number" },
+        "dealerPrice": { "type": "number" },
+        "wholesaleMinQty": { "type": "number" },
+        "stock": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" },
+        "popularity": { "type": "number" },
+        "rating": { "type": "number" },
+        "images": { "type": "array" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "specs": { "type": "array" },
+        "variations": { "type": "array" },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "sku", "name", "brand", "category", "categoryLabel", "group", "model", "retailPrice", "dealerPrice", "wholesaleMinQty", "stock", "popularity", "rating", "images", "description", "createdAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile containing PII and role status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "role": { "type": "string", "enum": ["customer", "dealer", "seller", "admin"] },
+        "dealerStatus": { "type": "string", "enum": ["none", "pending", "approved", "suspended"] },
+        "sellerStatus": { "type": "string", "enum": ["none", "pending", "approved", "suspended"] },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "businessType": { "type": "string", "maxLength": 80 },
+        "shopName": { "type": "string", "maxLength": 120 },
+        "businessDetails": { "type": "string", "maxLength": 500 },
+        "payoutNote": { "type": "string", "maxLength": 300 },
+        "commissionRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "dealerStatus", "sellerStatus", "createdAt"]
+    },
+    "SellerPublicProfile": {
+      "title": "SellerPublicProfile",
+      "description": "Public non-PII seller storefront metadata.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "businessDetails": { "type": "string", "maxLength": 500 },
+        "sellerStatus": { "type": "string", "enum": ["none", "pending", "approved", "suspended"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "shopName", "sellerStatus"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order containing contact PII and bounded line items.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "paymentMethod": { "type": "string", "enum": ["COD", "Bank Transfer"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Refunded"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Dispatched", "Shipped", "Delivered", "Cancelled"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shipping": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "phone", "city", "address", "paymentMethod", "paymentStatus", "status", "items", "subtotal", "discount", "shipping", "total", "createdAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Wholesale quotation request linked to a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quoteNumber": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Requested", "Quoted", "Accepted", "Rejected"] },
+        "items": { "type": "array" },
+        "totalQuoted": { "type": "number" },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "quoteNumber", "userId", "customerName", "email", "phone", "status", "items", "createdAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "Seller payout withdrawal request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["Bank Transfer", "JazzCash", "Easypaisa"] },
+        "accountDetails": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Pending", "Paid", "Rejected"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sellerId", "sellerName", "amount", "method", "accountDetails", "status", "createdAt"]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "Store announcement or news article.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "maxLength": 80 },
+        "excerpt": { "type": "string", "maxLength": 400 },
+        "body": { "type": "string", "maxLength": 2000 },
+        "image": { "type": "string", "maxLength": 1000 }
+      },
+      "required": ["id", "title", "date", "category", "excerpt", "body"]
+    },
+    "ReviewItem": {
+      "title": "ReviewItem",
+      "description": "Customer review displayed on storefront.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "date": { "type": "string", "maxLength": 40 },
+        "isSample": { "type": "boolean" }
+      },
+      "required": ["id", "authorUid", "author", "rating", "comment", "date"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private customer inquiry sent through contact or seller form.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderUid", "name", "subject", "message", "createdAt"]
+    },
+    "NewsletterEntry": {
+      "title": "NewsletterEntry",
+      "description": "Newsletter subscription entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/store/{docId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Singleton public store settings document at /store/settings."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/BannerSlide" },
+      "description": "Homepage cover banner slides."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront product catalog."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account profiles with PII isolation."
+    },
+    "/seller_profiles/{sellerId}": {
+      "schema": { "$ref": "#/entities/SellerPublicProfile" },
+      "description": "Public non-PII seller storefront summaries."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer retail and wholesale orders."
+    },
+    "/quotations/{quoteId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Bulk RFQ quotations."
+    },
+    "/withdrawals/{withdrawalId}": {
+      "schema": { "$ref": "#/entities/WithdrawalRequest" },
+      "description": "Seller payout withdrawal requests."
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsItem" },
+      "description": "Store news and announcements."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ReviewItem" },
+      "description": "Customer reviews."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private contact messages visible only to admins."
+    },
+    "/newsletter/{entryId}": {
+      "schema": { "$ref": "#/entities/NewsletterEntry" },
+      "description": "Newsletter subscription emails visible only to admins."
+    }
+  }
+}

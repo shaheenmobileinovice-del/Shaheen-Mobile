@@ -1,0 +1,6 @@
+{
+  "name": "SHAHEEN MOBILE",
+  "description": "Retail and wholesale mobile phones, accessories, spare parts, and smart gadgets marketplace for Pakistan with dealer quotations and order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
